@@ -1,0 +1,602 @@
+/* CONFIGURACIÓN Y PALETA DE COLORES "GOLD" */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Cinzel', 'Times New Roman', serif, sans-serif;
+}
+
+/* Efecto cuero negro lujoso usando gradientes y ruido digital */
+body {
+    background-color: #0d0d0d;
+    background-image: 
+        radial-gradient(circle at 50% 50%, rgba(20, 20, 20, 0.6), rgba(5, 5, 5, 0.9)),
+        url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.15'/%3E%3C/svg%3E");
+    color: #f5f5f5;
+    scroll-behavior: smooth;
+    letter-spacing: 1px;
+}
+
+/* BANNER DE ALERTAS (Dorado Metálico Fino) */
+.banner-alertas {
+    background: linear-gradient(135deg, #c5a059 0%, #f3e1b7 50%, #b38f43 100%);
+    color: #0a0a0a;
+    padding: 12px 20px;
+    text-align: center;
+    font-weight: bold;
+    font-size: 13px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.5);
+}
+
+.btn-cerrar-banner {
+    background: none;
+    border: none;
+    font-size: 22px;
+    font-weight: bold;
+    cursor: pointer;
+    color: #0a0a0a;
+}
+
+/* BARRA DE NAVEGACIÓN ESTILO PREMIUM */
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 5%;
+    background-color: rgba(10, 10, 10, 0.92);
+    border-bottom: 1px solid rgba(197, 160, 89, 0.2);
+    backdrop-filter: blur(10px);
+}
+
+.logo-contenedor {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.logo-img {
+    height: 55px; /* Ajuste perfecto para tu logotipo */
+    width: auto;
+}
+
+.logo-texto {
+    display: flex;
+    flex-direction: column;
+}
+
+.logo-texto .marca {
+    font-size: 20px;
+    font-weight: bold;
+    color: #f3e1b7;
+    letter-spacing: 3px;
+    line-height: 1;
+}
+
+.logo-texto .submarca {
+    font-size: 13px;
+    color: #c5a059;
+    letter-spacing: 2px;
+    margin-top: 3px;
+}
+
+.logo-texto .autor {
+    font-size: 9px;
+    color: #888;
+    letter-spacing: 1px;
+}
+
+nav ul {
+    display: flex;
+    list-style: none;
+    align-items: center;
+}
+
+nav ul li {
+    margin-left: 30px;
+}
+
+nav ul li a {
+    color: #aaaaaa;
+    text-decoration: none;
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    transition: color 0.3s;
+}
+
+nav ul li a:hover {
+    color: #f3e1b7;
+}
+
+.btn-ingresar {
+    border: 1px solid #c5a059;
+    padding: 8px 20px;
+    border-radius: 2px;
+    color: #f3e1b7 !important;
+    transition: all 0.3s !important;
+}
+
+.btn-ingresar:hover {
+    background: linear-gradient(135deg, #c5a059, #b38f43);
+    color: #000 !important;
+    box-shadow: 0 0 10px rgba(197, 160, 89, 0.4);
+}
+
+/* SECCIÓN HERO (BIENVENIDA) */
+.hero {
+    height: 75vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    border-bottom: 1px solid rgba(197, 160, 89, 0.1);
+}
+
+.hero-content h1 {
+    font-size: 46px;
+    font-weight: 300;
+    letter-spacing: 6px;
+    margin-bottom: 20px;
+    text-transform: uppercase;
+    color: #ffffff;
+    text-shadow: 0 2px 10px rgba(0,0,0,0.8);
+}
+
+.hero-content p {
+    font-size: 15px;
+    color: #8a8a8a;
+    max-width: 650px;
+    margin: 0 auto 35px auto;
+    line-height: 1.8;
+    font-family: 'Segoe UI', sans-serif;
+}
+
+.hero-botones a {
+    text-decoration: none;
+    padding: 14px 32px;
+    font-size: 12px;
+    font-weight: bold;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    margin: 0 12px;
+    display: inline-block;
+    transition: all 0.3s;
+    border-radius: 2px;
+}
+
+.btn-dorado {
+    background: linear-gradient(135deg, #c5a059, #b38f43);
+    color: #000;
+}
+
+.btn-dorado:hover {
+    background: #ffffff;
+    box-shadow: 0 0 15px rgba(255,255,255,0.3);
+}
+
+.btn-transparente {
+    border: 1px solid rgba(197, 160, 89, 0.5);
+    color: #c5a059;
+}
+
+.btn-transparente:hover {
+    border-color: #ffffff;
+    color: #fff;
+}
+
+/* SECCIÓN PREMIUM (CURSOS) */
+.seccion-premium {
+    padding: 90px 5%;
+}
+
+.titulo-seccion {
+    text-align: center;
+    margin-bottom: 60px;
+}
+
+.titulo-seccion h2 {
+    font-size: 28px;
+    font-weight: 400;
+    color: #f3e1b7;
+    text-transform: uppercase;
+    letter-spacing: 4px;
+}
+
+.linea-divisora {
+    width: 60px;
+    height: 1px;
+    background-color: #c5a059;
+    margin: 15px auto;
+}
+
+.titulo-seccion p {
+    color: #666;
+    font-size: 14px;
+    font-family: 'Segoe UI', sans-serif;
+}
+
+.contenedor-tarjetas {
+    display: flex;
+    justify-content: center;
+    gap: 35px;
+    flex-wrap: wrap;
+}
+
+/* Tarjetas simulando cuero fino con bordes dorados tenues */
+.tarjeta-premium {
+    background: rgba(20, 20, 20, 0.7);
+    border: 1px solid rgba(197, 160, 89, 0.15);
+    padding: 40px 35px;
+    border-radius: 4px;
+    width: 380px;
+    transition: all 0.4s;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+}
+
+.tarjeta-premium:hover {
+    transform: translateY(-8px);
+    border-color: #c5a059;
+    box-shadow: 0 15px 40px rgba(197, 160, 89, 0.1);
+}
+
+.curso-badge {
+    background-color: rgba(197, 160, 89, 0.1);
+    border: 1px solid rgba(197, 160, 89, 0.3);
+    color: #f3e1b7;
+    padding: 5px 12px;
+    font-size: 11px;
+    display: inline-block;
+    letter-spacing: 1px;
+    margin-bottom: 20px;
+    text-transform: uppercase;
+}
+
+.tarjeta-premium h3 {
+    margin-bottom: 15px;
+    font-size: 20px;
+    font-weight: 400;
+    letter-spacing: 1px;
+    color: #ffffff;
+}
+
+.tarjeta-premium p {
+    color: #8c8c8c;
+    font-size: 13.5px;
+    line-height: 1.7;
+    margin-bottom: 25px;
+    font-family: 'Segoe UI', sans-serif;
+}
+
+.precio {
+    font-size: 14px;
+    font-weight: bold;
+    color: #c5a059;
+    margin-bottom: 30px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.btn-tarjeta {
+    width: 100%;
+    background: none;
+    border: 1px solid rgba(197, 160, 89, 0.5);
+    color: #c5a059;
+    padding: 12px;
+    cursor: pointer;
+    font-weight: bold;
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    transition: 0.3s;
+}
+
+.btn-tarjeta:hover {
+    background-color: #c5a059;
+    color: #000;
+}
+
+/* SECCIÓN FORMULARIO INTERNO / REGISTRO */
+.seccion-formulario {
+    padding: 90px 5%;
+    border-top: 1px solid rgba(197, 160, 89, 0.1);
+}
+
+.formulario-contenedor {
+    max-width: 650px;
+    margin: 0 auto;
+    background: rgba(15, 15, 15, 0.85);
+    padding: 45px;
+    border-radius: 4px;
+    border: 1px solid rgba(197, 160, 89, 0.2);
+    box-shadow: 0 20px 50px rgba(0,0,0,0.6);
+}
+
+.formulario-contenedor h2 {
+    color: #f3e1b7;
+    font-size: 26px;
+    font-weight: 400;
+    letter-spacing: 3px;
+    margin-bottom: 10px;
+    text-align: center;
+    text-transform: uppercase;
+}
+
+.formulario-contenedor p {
+    color: #666;
+    text-align: center;
+    margin-bottom: 35px;
+    font-size: 13px;
+    font-family: 'Segoe UI', sans-serif;
+}
+
+.grupo-campo {
+    margin-bottom: 25px;
+}
+
+.grupo-campo.row {
+    display: flex;
+    gap: 25px;
+}
+
+.grupo-campo.row div {
+    flex: 1;
+}
+
+.grupo-campo label {
+    display: block;
+    color: #c5a059;
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    margin-bottom: 10px;
+}
+
+.grupo-campo input, .grupo-campo select {
+    width: 100%;
+    padding: 14px;
+    background-color: #080808;
+    border: 1px solid #222;
+    color: #fff;
+    border-radius: 2px;
+    font-family: 'Segoe UI', sans-serif;
+    font-size: 14px;
+    transition: border-color 0.3s;
+}
+
+.grupo-campo input:focus, .grupo-campo select:focus {
+    border-color: #c5a059;
+    outline: none;
+}
+
+.btn-enviar-form {
+    width: 100%;
+    background: linear-gradient(135deg, #c5a059, #b38f43);
+    color: #000;
+    border: none;
+    padding: 16px;
+    font-size: 13px;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    font-weight: bold;
+    cursor: pointer;
+    margin-top: 15px;
+    transition: 0.3s;
+    border-radius: 2px;
+}
+
+.btn-enviar-form:hover {
+    background: #ffffff;
+    box-shadow: 0 0 20px rgba(255,255,255,0.2);
+}
+
+
+/* =============================================================================
+   NUEVOS ESTILOS: CATÁLOGO DE MODELOS Y LOGIN PREMIUM
+   ============================================================================= */
+
+/* FILTROS DE SEDES */
+.filtros-contenedor {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    margin-bottom: 40px;
+}
+
+.btn-filtro {
+    background: rgba(20, 20, 20, 0.6);
+    border: 1px solid rgba(197, 160, 89, 0.3);
+    color: #aaa;
+    padding: 8px 22px;
+    cursor: pointer;
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    transition: all 0.3s;
+    border-radius: 2px;
+}
+
+.btn-filtro:hover, .btn-filtro.activo {
+    border-color: #c5a059;
+    color: #f3e1b7;
+    background: rgba(197, 160, 89, 0.1);
+}
+
+/* REJILLA (GRID) DE MODELOS */
+.grid-modelos {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 30px;
+    padding: 0 5%;
+    margin-bottom: 60px;
+}
+
+.tarjeta-modelo {
+    background: rgba(15, 15, 15, 0.9);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    border-radius: 4px;
+    overflow: hidden;
+    transition: all 0.4s ease;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.5);
+}
+
+.tarjeta-modelo:hover {
+    border-color: rgba(197, 160, 89, 0.4);
+    transform: translateY(-5px);
+}
+
+.imagen-modelo-placeholder {
+    height: 380px;
+    background-color: #1a1a1a;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #444;
+    font-size: 11px;
+    letter-spacing: 2px;
+    border-bottom: 1px solid rgba(197, 160, 89, 0.1);
+    /* Truco visual para simular un backlight de pasarela */
+    background: linear-gradient(45deg, #121212, #222222); 
+}
+
+.info-modelo {
+    padding: 20px;
+}
+
+.info-modelo h3 {
+    font-size: 18px;
+    font-weight: 400;
+    margin-bottom: 8px;
+    color: #ffffff;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.sede-tag {
+    font-size: 10px;
+    background-color: rgba(197, 160, 89, 0.15);
+    color: #f3e1b7;
+    padding: 2px 8px;
+    border-radius: 2px;
+    font-family: 'Segoe UI', sans-serif;
+}
+
+.info-modelo p {
+    font-family: 'Segoe UI', sans-serif;
+    font-size: 12px;
+    color: #777;
+    margin-bottom: 15px;
+}
+
+/* BOTÓN DE SELECCIÓN CON ESTADOS */
+.btn-seleccion {
+    width: 100%;
+    background: none;
+    border: 1px solid rgba(197, 160, 89, 0.4);
+    color: #c5a059;
+    padding: 10px;
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    cursor: pointer;
+    transition: all 0.3s;
+}
+
+.btn-seleccion:hover {
+    background-color: rgba(197, 160, 89, 0.05);
+    border-color: #c5a059;
+    color: #fff;
+}
+
+.btn-seleccion.seleccionado {
+    background: linear-gradient(135deg, #c5a059, #b38f43);
+    color: #000;
+    font-weight: bold;
+    border-color: #c5a059;
+}
+
+/* BARRA FLOTANTE DEL "CARRITO" */
+.carrito-modelos {
+    position: fixed;
+    bottom: -100px; /* Escondido por defecto */
+    left: 50%;
+    transform: translateX(-50%);
+    background: rgba(15, 15, 15, 0.95);
+    border: 1px solid #c5a059;
+    padding: 15px 30px;
+    border-radius: 50px;
+    display: flex;
+    align-items: center;
+    gap: 30px;
+    box-shadow: 0 10px 40px rgba(0,0,0,0.8);
+    transition: all 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    z-index: 2000;
+    backdrop-filter: blur(10px);
+}
+
+.carrito-modelos.visible {
+    bottom: 30px; /* Aparece de forma fluida */
+}
+
+.carrito-modelos p {
+    font-size: 13px;
+    color: #fff;
+}
+
+#contadorModelos {
+    color: #c5a059;
+    font-weight: bold;
+    font-size: 16px;
+}
+
+.btn-cotizar-ahora {
+    background: linear-gradient(135deg, #c5a059, #b38f43);
+    border: none;
+    color: #000;
+    padding: 8px 20px;
+    border-radius: 25px;
+    font-size: 11px;
+    font-weight: bold;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.btn-cotizar-ahora:hover {
+    background: #ffffff;
+}
+
+/* SECCIÓN LOGIN ESPECÍFICA */
+.seccion-login {
+    padding: 100px 5%;
+    background-color: #080808;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-top: 1px solid rgba(197, 160, 89, 0.1);
+}
+
+.ayuda-login {
+    margin-top: 25px;
+    text-align: center;
+    border-top: 1px solid #222;
+    padding-top: 15px;
+}
+
+.ayuda-login p {
+    font-family: 'Segoe UI', sans-serif;
+    font-size: 12px;
+    color: #555 !important;
+}
+
+.ayuda-login strong {
+    color: #c5a059;
+}

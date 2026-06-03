@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Staff & Acceso | Top Model Gold Bolivia</title>
+    <link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+
+    <header class="navbar">
+        <div class="logo-contenedor">
+            <img src="logo.png" alt="Logo" class="logo-img">
+            <div class="logo-texto">
+                <span class="marca">TOP MODEL</span>
+                <span class="submarca">GOLD BOLIVIA</span>
+                <span class="autor">by KENNEDY•</span>
+            </div>
+        </div>
+        <nav>
+            <ul>
+                <li><a href="index.html">Inicio</a></li>
+                <li><a href="#staff">Nuestro Staff</a></li>
+                <li><a href="#login-seccion">Acceso al Sistema</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <section id="staff" class="seccion-premium">
+        <div class="titulo-seccion">
+            <h2>Staff Profesional</h2>
+            <div class="linea-divisora"></div>
+            <p>Selecciona las modelos idóneas para tu campaña o evento corporativo en Bolivia.</p>
+        </div>
+
+        <div class="filtros-contenedor">
+            <button class="btn-filtro activo">Todos</button>
+            <button class="btn-filtro">Santa Cruz</button>
+            <button class="btn-filtro">La Paz</button>
+            <button class="btn-filtro">Cochabamba</button>
+        </div>
+
+        <div class="grid-modelos">
+            
+            <div class="tarjeta-modelo">
+                <div class="imagen-modelo-placeholder">
+                    <span>FOTO PROFESIONAL</span>
+                </div>
+                <div class="info-modelo">
+                    <h3>Camila R. <span class="sede-tag">Santa Cruz</span></h3>
+                    <p>Estatura: 1.76 m | Habilidades: Pasarela / Alta Costura</p>
+                    <button class="btn-seleccion" onclick="alternarSeleccion(this, 'Camila R.')">✨ Añadir a mi selección</button>
+                </div>
+            </div>
+
+            <div class="tarjeta-modelo">
+                <div class="imagen-modelo-placeholder">
+                    <span>FOTO PROFESIONAL</span>
+                </div>
+                <div class="info-modelo">
+                    <h3>Luciana M. <span class="sede-tag">La Paz</span></h3>
+                    <p>Estatura: 1.73 m | Habilidades: Publicidad / Fotopose</p>
+                    <button class="btn-seleccion" onclick="alternarSeleccion(this, 'Luciana M.')">✨ Añadir a mi selección</button>
+                </div>
+            </div>
+
+            <div class="tarjeta-modelo">
+                <div class="imagen-modelo-placeholder">
+                    <span>FOTO PROFESIONAL</span>
+                </div>
+                <div class="info-modelo">
+                    <h3>Natalia B. <span class="sede-tag">Cochabamba</span></h3>
+                    <p>Estatura: 1.75 m | Habilidades: Anfitriona / Protocolo</p>
+                    <button class="btn-seleccion" onclick="alternarSeleccion(this, 'Natalia B.')">✨ Añadir a mi selección</button>
+                </div>
+            </div>
+
+        </div>
+
+        <div class="carrito-modelos" id="carritoModelos">
+            <p>📋 Modelos seleccionadas para cotización: <span id="contadorModelos">0</span></p>
+            <button class="btn-cotizar-ahora">Enviar mi selección a la Agencia</button>
+        </div>
+    </section>
+
+    <section id="login-seccion" class="seccion-login">
+        <div class="login-contenedor">
+            <div class="corona-insignia"></div>
+            <h2>Portal Interno</h2>
+            <p>Ingresa tus credenciales autorizadas. El sistema adaptará tu pantalla según tu rol corporativo.</p>
+            
+            <form id="formLogin" onsubmit="event.preventDefault();">
+                <div class="grupo-campo">
+                    <label>Usuario / Correo Electrónico</label>
+                    <input type="email" placeholder="ejemplo@topmodels.bo" required>
+                </div>
+                <div class="grupo-campo">
+                    <label>Contraseña</label>
+                    <input type="password" placeholder="••••••••" required>
+                </div>
+                
+                <button type="submit" class="btn-enviar-form">Iniciar Sesión de Seguro</button>
+            </form>
+            <div class="ayuda-login">
+                <p>¿Olvidaste tus datos? Solicita una clave temporal directamente al <strong>Director General</strong>.</p>
+            </div>
+        </div>
+    </section>
+
+    <script>
+        let seleccionadas = [];
+
+        // 1. FUNCIÓN DEL CARRITO DE SELECCIÓN
+        function alternarSeleccion(boton, nombreModelo) {
+            if (seleccionadas.includes(nombreModelo)) {
+                // Si ya estaba, la quitamos
+                seleccionadas = seleccionadas.filter(m => m !== nombreModelo);
+                boton.classList.remove('seleccionado');
+                boton.innerText = '✨ Añadir a mi selección';
+            } else {
+                // Si no estaba, la añadimos
+                seleccionadas.push(nombreModelo);
+                boton.classList.add('seleccionado');
+                boton.innerText = '✅ Seleccionada';
+            }
+
+            // Actualizar la barra flotante del carrito
+            const carrito = document.getElementById('carritoModelos');
+            const contador = document.getElementById('contadorModelos');
+            
+            contador.innerText = seleccionadas.length;
+
+            if (seleccionadas.length > 0) {
+                carrito.classList.add('visible');
+            } else {
+                carrito.classList.remove('visible');
+            }
+        }
+
+        // 2. NUEVA FUNCIÓN: CONEXIÓN EN VIVO CON SPRING BOOT (INTELLIJ)
+        document.getElementById('formLogin').addEventListener('submit', async (event) => {
+            event.preventDefault(); // Detiene el envío por defecto de forma segura aquí
+
+            // Capturar lo que el usuario escribió en las casillas
+            const emailInput = event.target.querySelector('input[type="email"]').value;
+            const passwordInput = event.target.querySelector('input[type="password"]').value;
+
+            // Crear el paquete de datos en formato JSON para Java
+            const datosParaJava = {
+                correoUsuario: emailInput,
+                passwordEncriptada: passwordInput
+            };
+
+            try {
+                // Enviar los datos al puerto 8080 donde está corriendo tu IntelliJ
+                const respuesta = await fetch('http://localhost:8080/api/login', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify(datosParaJava)
+                });
+
+                if (respuesta.ok) {
+                    const usuarioLogueado = await respuesta.json();
+                    
+                    // Alerta personalizada trayendo el nombre desde pgAdmin
+                    alert(`¡Bienvenido/a de nuevo, ${usuarioLogueado.nombreCompleto}!\nIngresando al sistema de Top Model.`);
+                    
+                    // REDIRECCIÓN INTELIGENTE SEGÚN EL ROL DE PGADMIN
+                    if (usuarioLogueado.idRol === 1) {
+                        // Si en la base de datos tu id_rol es 1 (Director)
+                        alert("Accediendo al Panel de Dirección General...");
+                        window.location.href = "panel_director.html"; 
+                    } else {
+                        // Si es cualquier otro rol (ej. modelo o aspirante)
+                        window.location.href = "registro_aspirantes.html";
+                    }
+                    
+                } else {
+                    // Si las credenciales están mal o no existen en pgAdmin
+                    const mensajeError = await respuesta.text();
+                    alert(`Error de acceso: ${mensajeError}`);
+                }
+
+            } catch (error) {
+                // Si el servidor de IntelliJ está apagado o bloqueado
+                console.error("Detalle del error:", error);
+                alert("No se pudo conectar con el servidor central. Asegúrate de que IntelliJ esté corriendo con el botón verde.");
+            }
+        });
+    </script>
+</body>
+</html>

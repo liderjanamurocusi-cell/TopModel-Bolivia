@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Top Model Gold Bolivia | by Kennedy</title>
+    <link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+
+    <div class="banner-alertas" id="bannerAlertas">
+        <p>✨ ¡Inscripciones abiertas ciclo 2026! Agenda tu audición presencial y descubre tu Potencial Gold. ✨</p>
+        <button class="btn-cerrar-banner" onclick="cerrarBanner()">×</button>
+    </div>
+
+    <header class="navbar">
+        <div class="logo-contenedor">
+            <img src="logo.png" alt="Logo Top Model Gold" class="logo-img">
+            <div class="logo-texto">
+                <span class="marca">TOP MODEL</span>
+                <span class="submarca">GOLD BOLIVIA</span>
+                <span class="autor">by KENNEDY•</span>
+            </div>
+        </div>
+        <nav>
+            <ul>
+                <li><a href="#inicio">Inicio</a></li>
+                <li><a href="#cursos">Cursos</a></li>
+                <li><a href="modelos_y_login.html#staff">Staff Modelos</a></li>
+                <li><a href="modelos_y_login.html#staff">Eventos</a></li>
+                <li><a href="modelos_y_login.html#login-seccion" class="btn-ingresar">Ingresar</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <section id="inicio" class="hero">
+        <div class="hero-content">
+            <div class="corona-insignia"></div>
+            <h1>Descubre tu Potencial Gold</h1>
+            <p>La organización de modelaje más prestigiosa de Bolivia. Formación profesional y representación de alta costura.</p>
+            <div class="hero-botones">
+                <a href="#inscripcion" class="btn-dorado">Quiero Ser Modelo</a>
+                <a href="modelos_y_login.html#staff" class="btn-transparente">Contrátanos</a>
+            </div>
+        </div>
+    </section>
+
+    <section id="cursos" class="seccion-premium">
+        <div class="titulo-seccion">
+            <h2>Nuestros Cursos</h2>
+            <div class="linea-divisora"></div>
+            <p>Formación de alto nivel para destacar en las pasarelas nacionales e internacionales.</p>
+        </div>
+
+        <div class="contenedor-tarjetas">
+            <div class="tarjeta-premium">
+                <div class="curso-badge">Sedes Nacionales</div>
+                <h3>Catwalk & Pasarela de Gala</h3>
+                <p>Postura, giros de alta costura, dominio de pasarela y expresión corporal rítmica.</p>
+                <div class="precio">Inscripciones Abiertas</div>
+                <button class="btn-tarjeta">Ver Detalles</button>
+            </div>
+
+            <div class="tarjeta-premium">
+                <div class="curso-badge">Fotografía Profesional</div>
+                <h3>Pose & Fotopose Publicitario</h3>
+                <p>Ángulos frente a cámara, fotogenia comercial y creación de portafolio/compcard.</p>
+                <div class="precio">Cupos Limitados</div>
+                <button class="btn-tarjeta">Ver Detalles</button>
+            </div>
+        </div>
+    </section>
+
+    <section id="inscripcion" class="seccion-formulario">
+        <div class="formulario-contenedor">
+            <h2>Registro de Aspirantes</h2>
+            <p>Ingresa tus datos para agendar tu audición presencial o registro en oficina.</p>
+            
+            <form id="formInscripcion" onsubmit="event.preventDefault();">
+                <div class="grupo-campo">
+                    <label>Nombre Completo</label>
+                    <input type="text" placeholder="Ej: María René Vargas" required>
+                </div>
+                
+                <div class="grupo-campo row">
+                    <div>
+                        <label>WhatsApp / Teléfono</label>
+                        <input type="tel" placeholder="777XXXXX" required>
+                    </div>
+                    <div>
+                        <label>Sede Departamental</label>
+                        <select required>
+                            <option value="">Selecciona una sede</option>
+                            <option value="Santa Cruz">Santa Cruz</option>
+                            <option value="La Paz">La Paz</option>
+                            <option value="Cochabamba">Cochabamba</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="grupo-campo row">
+                    <div>
+                        <label>Estatura (cm)</label>
+                        <input type="number" placeholder="Ej: 175" required>
+                    </div>
+                    <div>
+                        <label>Monto Cancelado (Bs)</label>
+                        <input type="number" placeholder="0.00 (Ingreso manual)" id="montoPago">
+                    </div>
+                </div>
+                
+                <button type="submit" class="btn-enviar-form">Inscribir y Activar Modelo</button>
+            </form>
+        </div>
+    </section>
+
+    <script>
+        function cerrarBanner() {
+            document.getElementById('bannerAlertas').style.display = 'none';
+        }
+
+        // ENVIAR DATOS DE NUEVA ASPIRANTE A INTELLIJ
+        document.getElementById('formInscripcion').addEventListener('submit', async (event) => {
+            event.preventDefault();
+
+            // Capturar las casillas del formulario
+            const nombre = event.target.querySelectorAll('input')[0].value;
+            const telefono = event.target.querySelector('input[type="tel"]').value;
+            const sede = event.target.querySelector('select').value;
+            const estatura = event.target.querySelector('input[type="number"]').value;
+
+            // Construir el objeto JSON para Java
+            const nuevaAspirante = {
+                nombreCompleto: nombre,
+                correoUsuario: telefono + "@topmodels.bo", // Generamos un correo temporal con su celular
+                passwordEncriptada: "123456", // Clave por defecto
+                idRol: 3, // Rol 3 = Aspirante según tu idea general
+                estado: "Pendiente" // Entra bloqueada hasta que el Director la apruebe
+            };
+
+            try {
+                const respuesta = await fetch('http://localhost:8080/api/usuarios', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(nuevaAspirante)
+                });
+
+                if (respuesta.ok) {
+                    alert("✨ ¡Inscripción enviada con éxito! ✨\nTu perfil está en estado 'Pendiente'. El Director Kennedy evaluará tus datos para tu audición.");
+                    event.target.reset(); // Limpia el formulario
+                } else {
+                    alert("Hubo un problema al procesar tu inscripción.");
+                }
+            } catch (error) {
+                alert("No hay conexión con el sistema central. Revisa que IntelliJ esté encendido.");
+            }
+        });
+    </script>
+</body>
+</html>

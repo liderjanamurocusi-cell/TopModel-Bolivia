@@ -1,0 +1,848 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard Corporativo | Top Model Gold Bolivia</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&family=Montserrat:wght@300;400;600&display=swap');
+
+        :root {
+            --bg-principal: #050505;
+            --bg-tarjeta: #111111;
+            --bg-sidebar: #0a0a0a;
+            --dorado: #d4af37;
+            --dorado-brillo: #f9e79f;
+            --texto: #ffffff;
+            --texto-mutated: #8a8a8a;
+            --borde: #1c1c1c;
+        }
+
+        body {
+            background-color: var(--bg-principal);
+            color: var(--texto);
+            font-family: 'Montserrat', sans-serif;
+            margin: 0;
+            padding: 0;
+            letter-spacing: 0.5px;
+        }
+
+        .contenedor-admin { display: flex; min-height: 100vh; }
+
+        /* SIDEBAR PREMIUM */
+        .sidebar {
+            width: 280px;
+            background-color: var(--bg-sidebar);
+            border-right: 1px solid rgba(212, 175, 55, 0.25);
+            padding: 30px 20px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            box-shadow: 5px 0 25px rgba(0,0,0,0.8);
+        }
+
+        .sidebar .logo-box {
+            text-align: center;
+            padding-bottom: 25px;
+            border-bottom: 1px solid var(--borde);
+            margin-bottom: 25px;
+        }
+
+        .sidebar h2 {
+            font-family: 'Cinzel', serif;
+            color: var(--dorado);
+            font-size: 1.4rem;
+            letter-spacing: 3px;
+            margin: 5px 0;
+            text-shadow: 0 0 10px rgba(212,175,55,0.3);
+        }
+
+        .menu-links { list-style: none; padding: 0; margin: 0; flex-grow: 1; }
+        .menu-links li a {
+            display: block;
+            color: var(--texto-mutated);
+            text-decoration: none;
+            padding: 14px 18px;
+            border-radius: 4px;
+            margin-bottom: 6px;
+            transition: all 0.4s ease;
+            cursor: pointer;
+            font-size: 0.9rem;
+            font-weight: 400;
+            border-left: 0 solid var(--dorado);
+        }
+
+        .menu-links li a:hover, .menu-links li a.activo {
+            background: linear-gradient(90deg, rgba(212,175,55,0.15) 0%, rgba(0,0,0,0) 100%);
+            color: var(--dorado-brillo);
+            font-weight: 600;
+            border-left: 3px solid var(--dorado);
+            padding-left: 22px;
+        }
+
+        .btn-cerrar-sesion {
+            background-color: transparent;
+            border: 1px solid #c0392b;
+            color: #c0392b;
+            text-align: center;
+            padding: 12px;
+            border-radius: 4px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s;
+            display: block;
+            font-size: 0.85rem;
+        }
+        .btn-cerrar-sesion:hover { background-color: #c0392b; color: white; }
+
+        /* CONTENIDO */
+        .contenido-principal { flex: 1; padding: 40px 50px; overflow-y: auto; }
+        .header-panel {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid var(--borde);
+            padding-bottom: 25px;
+            margin-bottom: 35px;
+        }
+
+        .header-panel h1 { font-family: 'Cinzel', serif; color: #ffffff; margin: 0; font-size: 1.8rem; }
+        .seccion-contenido { display: none; }
+        .seccion-contenido.activa { display: block; animation: fadeIn 0.4s ease-in-out; }
+
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+
+        /* METRICAS */
+        .grid-metricas { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 25px; margin-bottom: 40px; }
+        .tarjeta-metrica { background-color: var(--bg-tarjeta); border: 1px solid var(--borde); border-radius: 6px; padding: 25px; text-align: center; }
+        .tarjeta-metrica h3 { font-size: 0.85rem; text-transform: uppercase; color: var(--texto-mutated); margin: 0; }
+        .tarjeta-metrica .numero { font-size: 2.1rem; color: var(--dorado); font-family: 'Cinzel', serif; margin-top: 15px; font-weight: bold; }
+
+        /* FORMULARIOS Y TABLAS */
+        .seccion-tabla, .formulario-interno { background-color: var(--bg-tarjeta); border: 1px solid var(--borde); border-radius: 4px; padding: 30px; margin-bottom: 35px; }
+        .seccion-tabla h2, .formulario-interno h2 { font-family: 'Cinzel', serif; color: var(--dorado); font-size: 1.2rem; margin-top: 0; margin-bottom: 25px; }
+
+        .sub-pestanas { display: flex; gap: 10px; margin-bottom: 25px; border-bottom: 1px solid var(--borde); padding-bottom: 10px; }
+        .btn-sub { background: none; border: 1px solid var(--borde); color: var(--texto-mutated); padding: 8px 16px; cursor: pointer; border-radius: 4px; transition: 0.3s; }
+        .btn-sub.activo { border-color: var(--dorado); color: var(--dorado); font-weight: bold; background-color: rgba(212,175,55,0.05); }
+
+        .fila-form { display: flex; gap: 15px; margin-bottom: 15px; flex-wrap: wrap; }
+        .grupo-input { flex: 1; min-width: 200px; display: flex; flex-direction: column; }
+        .grupo-input label { font-size: 0.75rem; text-transform: uppercase; color: var(--texto-mutated); margin-bottom: 6px; }
+        .grupo-input input, .grupo-input select { background-color: #000; border: 1px solid var(--borde); color: white; padding: 12px; border-radius: 4px; font-family: inherit; }
+        .grupo-input input:focus { border-color: var(--dorado); outline: none; }
+
+        .btn-crear { background-color: var(--dorado); color: black; border: none; padding: 12px 25px; font-weight: 600; border-radius: 4px; cursor: pointer; text-transform: uppercase; font-size: 0.85rem; letter-spacing: 1px; }
+        .btn-crear:hover { background-color: var(--dorado-brillo); }
+
+        table { width: 100%; border-collapse: collapse; }
+        th { font-family: 'Cinzel', serif; color: var(--dorado); border-bottom: 1px solid rgba(214,175,55,0.3); padding: 14px; font-size: 0.85rem; text-align: left; }
+        td { padding: 14px; border-bottom: 1px solid var(--borde); font-size: 0.9rem; }
+
+        .badge {
+            display: inline-block;
+            white-space: nowrap;
+            padding: 6px 12px;
+            border-radius: 4px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            text-align: center;
+            min-width: 100px;
+        }
+        .badge.activo { background-color: rgba(46, 204, 113, 0.15); color: #2ecc71; border: 1px solid #2ecc71; }
+        .badge.pendiente { background-color: rgba(241, 196, 15, 0.15); color: #f1c40f; border: 1px solid #f1c40f; }
+        .badge.inactivo { background-color: rgba(231, 76, 60, 0.15); color: #e74c3c; border: 1px solid #e74c3c; }
+
+        .btn-accion {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            background-color: transparent;
+            border: 1px solid var(--borde);
+            color: #ffffff;
+            height: 34px;
+            padding: 0 14px;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-size: 0.8rem;
+            box-sizing: border-box;
+        }
+        .btn-accion:hover { border-color: var(--dorado); color: var(--dorado); }
+        .btn-danger { border-color: #e74c3c; color: #e74c3c; width: 34px; padding: 0; }
+        .btn-danger:hover { background-color: #e74c3c; color: white; }
+
+        /* MODAL DE INFORMACIÓN CONFIDENCIAL */
+        .modal-info {
+            display: none;
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background-color: rgba(0,0,0,0.85);
+            z-index: 1000;
+            justify-content: center; align-items: center;
+        }
+        .modal-contenido {
+            background-color: var(--bg-tarjeta);
+            border: 1px solid var(--dorado);
+            border-radius: 6px;
+            width: 480px; padding: 35px;
+            box-shadow: 0 0 30px rgba(212,175,55,0.2);
+            position: relative;
+            animation: modalFade 0.3s ease;
+        }
+        @keyframes modalFade { from {opacity:0; transform: scale(0.95);} to {opacity:1; transform: scale(1);} }
+        .modal-titulo { font-family: 'Cinzel', serif; color: var(--dorado); margin-top: 0; font-size: 1.4rem; border-bottom: 1px solid var(--borde); padding-bottom: 15px; }
+        .modal-cerrar { position: absolute; top: 20px; right: 20px; color: var(--texto-mutated); cursor: pointer; font-size: 1.2rem; }
+        .modal-cerrar:hover { color: white; }
+        .dato-linea { display: flex; justify-content: space-between; padding: 12px 0; border-bottom: 1px solid rgba(255,255,255,0.05); font-size: 0.95rem; }
+        .dato-linea span:first-child { color: var(--texto-mutated); font-weight: bold; text-transform: uppercase; font-size: 0.75rem; letter-spacing: 1px; }
+    </style>
+</head>
+<body>
+
+    <div class="contenedor-admin">
+        <aside class="sidebar">
+            <div>
+                <div class="logo-box">
+                    <h2>TOP MODEL</h2>
+                    <small style="color: var(--dorado); letter-spacing: 5px; font-size: 0.65rem; font-weight: 600;">GOLD BOLIVIA</small>
+                </div>
+                <ul class="menu-links">
+                    <li><a onclick="cambiarSeccion('panel-general')" id="btn-panel-general" class="activo">👑 Panel General</a></li>
+                    <li><a onclick="cambiarSeccion('gestion-staff')" id="btn-gestion-staff">👠 Staff Organizacional</a></li>
+                    <li><a onclick="cambiarSeccion('control-eventos')" id="btn-control-eventos">📅 Control de Eventos</a></li>
+                    <li><a onclick="cambiarSeccion('departamentos')" id="btn-departamentos">🏢 Departamentos</a></li>
+                    <li><a onclick="cambiarSeccion('reportes-financieros')" id="btn-reportes-financieros">📊 Finanzas & Caja</a></li>
+                </ul>
+            </div>
+            <div>
+                <a href="modelos_y_login.html" class="btn-cerrar-sesion" onclick="return cerrarSesion();">🚪 Cerrar Sesión</a>
+            </div>
+        </aside>
+
+        <main class="contenido-principal">
+            <div class="header-panel">
+                <div>
+                    <h1 id="titulo-seccion-actual">Panel de Control Central</h1>
+                    <p style="color: var(--texto-mutated); margin: 5px 0 0 0; font-size: 0.85rem;">Director General Kennedy</p>
+                </div>
+                <div style="background: #000; padding: 10px 20px; border-radius: 4px; border: 1px solid rgba(214,175,55,0.3); font-size: 0.8rem;">
+                    📍 OPERACIÓN: <span style="color: var(--dorado); font-weight: 600;">BOLIVIA</span>
+                </div>
+            </div>
+
+            <div id="panel-general" class="seccion-contenido activa">
+                <section class="grid-metricas">
+                    <div class="tarjeta-metrica">
+                        <h3>Modelos Oficiales</h3>
+                        <div class="numero" id="m-modelos">0</div>
+                    </div>
+                    <div class="tarjeta-metrica">
+                        <h3>Eventos Registrados</h3>
+                        <div class="numero" id="m-eventos">0</div>
+                    </div>
+                    <div class="tarjeta-metrica">
+                        <h3>Aspirantes en Espera</h3>
+                        <div class="numero" id="m-aspirantes">0</div>
+                    </div>
+                    <div class="tarjeta-metrica">
+                        <h3>Caja Central Real</h3>
+                        <div class="numero" id="m-caja" style="color: #2ecc71;">Bs. 0</div>
+                    </div>
+                </section>
+
+                <div class="seccion-tabla">
+                    <h2>Auditoría de Postulantes / Aspirantes Recientes</h2>
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>#</th>
+                                <th>Nombre Completo</th>
+                                <th>Correo de Contacto</th>
+                                <th>Estado</th>
+                                <th>Acción Estratégica</th>
+                            </tr>
+                        </thead>
+                        <tbody id="tablaAspirantes"></tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div id="gestion-staff" class="seccion-contenido">
+                <div class="sub-pestanas">
+                    <button class="btn-sub activo" id="sub-btn-modelos" onclick="cambiarSubFiltro('modelos')">👠 Modelos Oficiales</button>
+                    <button class="btn-sub" id="sub-btn-coaches" onclick="cambiarSubFiltro('coaches')">👟 Coaches / Profesores</button>
+                    <button class="btn-sub" id="sub-btn-codirectores" onclick="cambiarSubFiltro('codirectores')">⭐ Codirectores</button>
+                    <button class="btn-sub" id="sub-btn-directores" onclick="cambiarSubFiltro('directores')">👑 Directores Ejecutivos</button>
+                </div>
+
+                <div class="formulario-interno">
+                    <h2 id="titulo-formulario-staff">Añadir Nueva Integrante al Staff</h2>
+                    <form id="formStaff">
+                        <div class="fila-form">
+                            <div class="grupo-input">
+                                <label>Nombre Completo</label>
+                                <input type="text" id="stNombre" placeholder="Ej: Mariana Paz" required>
+                            </div>
+                            <div class="grupo-input">
+                                <label>Correo Electrónico</label>
+                                <input type="email" id="stCorreo" placeholder="correo@topmodel.com" required>
+                            </div>
+                            <div class="grupo-input">
+                                <label>Contraseña de Acceso</label>
+                                <input type="password" id="stPassword" placeholder="••••••••" required>
+                            </div>
+                        </div>
+                        <div class="fila-form">
+                            <div class="grupo-input">
+                                <label>Número de Teléfono</label>
+                                <input type="text" id="stTelefono" placeholder="Ej: 77245812" required>
+                            </div>
+                            <div class="grupo-input">
+                                <label>Asignación de Rol Corporativo</label>
+                                <select id="stRol">
+                                    <option value="2">Modelos Oficiales</option>
+                                    <option value="4">Coaches / Profesores</option>
+                                    <option value="5">Codirectores</option>
+                                    <option value="1">Directores Ejecutivos</option>
+                                </select>
+                            </div>
+                        </div>
+                        <button type="button" class="btn-crear" onclick="guardarMiembroStaff()">Registrar en Staff</button>
+                    </form>
+                </div>
+
+                <div class="seccion-tabla">
+                    <h2>Nómina Oficial y Control de Cuentas</h2>
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>#</th>
+                                <th>Nombre Completo</th>
+                                <th>Correo Electrónico</th>
+                                <th>Estatus Operativo</th>
+                                <th>Acciones</th>
+                            </tr>
+                        </thead>
+                        <tbody id="tablaCuerpoStaff"></tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div id="control-eventos" class="seccion-contenido">
+                <div class="formulario-interno">
+                    <h2>📅 Registrar Nueva Pasarela o Evento Corporativo</h2>
+                    <form id="formEventos">
+                        <div class="fila-form">
+                            <div class="grupo-input">
+                                <label>Cliente / Evento</label>
+                                <input type="text" id="evCliente" placeholder="Ej: Expocruz Internacional" required>
+                            </div>
+                            <div class="grupo-input">
+                                <label>Lugar / Ciudad</label>
+                                <input type="text" id="evLugar" placeholder="Ej: Salón Chiquitano, Santa Cruz" required>
+                            </div>
+                        </div>
+                        <div class="fila-form">
+                            <div class="grupo-input">
+                                <label>Requerimiento de Modelos</label>
+                                <input type="text" id="evModelos" placeholder="Ej: 10 Modelos Alta Costura">
+                            </div>
+                            <div class="grupo-input">
+                                <label>Presupuesto Asignado (Bs.)</label>
+                                <input type="number" id="evPresupuesto" placeholder="Ej: 25000">
+                            </div>
+                        </div>
+                        <button type="button" class="btn-crear" onclick="guardarNuevoEvento()">Lanzar Evento Corporativo</button>
+                    </form>
+                </div>
+
+                <div class="seccion-tabla">
+                    <h2>Contratos y Despliegues Activos</h2>
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>#</th>
+                                <th>Cliente</th>
+                                <th>Ubicación</th>
+                                <th>Staff Requerido</th>
+                                <th>Presupuesto</th>
+                                <th>Estado</th>
+                                <th>Acción</th>
+                            </tr>
+                        </thead>
+                        <tbody id="tablaEventos"></tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div id="departamentos" class="seccion-contenido">
+                <div class="formulario-interno">
+                    <h2>🏢 Añadir Nueva Unidad Operativa</h2>
+                    <form id="formDeptos">
+                        <div class="fila-form">
+                            <div class="grupo-input">
+                                <label>Nombre del Departamento</label>
+                                <input type="text" id="dpNombre" placeholder="Ej: Departamento de Contabilidad" required>
+                            </div>
+                            <div class="grupo-input">
+                                <label>Encargado / Responsable (Opcional)</label>
+                                <input type="text" id="dpEncargado" placeholder="Dejar vacío si no hay asignado">
+                            </div>
+                            <div class="grupo-input">
+                                <label>Sede Operativa (Opcional)</label>
+                                <input type="text" id="dpSede" placeholder="Dejar vacío para Sede Central">
+                            </div>
+                        </div>
+                        <button type="button" class="btn-crear" onclick="guardarNuevoDepartamento()">Establecer Unidad</button>
+                    </form>
+                </div>
+
+                <div class="seccion-tabla">
+                    <h2>Estructura Corporativa Interna</h2>
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>#</th>
+                                <th>Nombre Operativo</th>
+                                <th>Director de Área</th>
+                                <th>Sede Física</th>
+                                <th>Estado</th>
+                                <th>Acciones Ágiles</th>
+                            </tr>
+                        </thead>
+                        <tbody id="tablaDeptos"></tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div id="reportes-financieros" class="seccion-contenido">
+                <div class="formulario-interno">
+                    <h2>💸 Declarar Transacción de Caja</h2>
+                    <form id="formFinanzas">
+                        <div class="fila-form">
+                            <div class="grupo-input">
+                                <label>Concepto / Glosa Financiera</label>
+                                <input type="text" id="fnConcepto" placeholder="Ej: Cobro de Entrada de Pasarela o Audición" required>
+                            </div>
+                            <div class="grupo-input">
+                                <label>Monto Efectivo (Bs.)</label>
+                                <input type="number" id="fnMonto" placeholder="Ej: 5000" required>
+                            </div>
+                            <div class="grupo-input">
+                                <label>Tipo de Flujo</label>
+                                <select id="fnTipo">
+                                    <option value="Ingreso">Ingreso</option>
+                                    <option value="Egreso">Egreso</option>
+                                </select>
+                            </div>
+                        </div>
+                        <button type="button" class="btn-crear" onclick="guardarNuevaTransaccion()">Registrar en Libro Diario</button>
+                    </form>
+                </div>
+
+                <div class="seccion-tabla">
+                    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:20px;">
+                        <h2 style="margin:0;">Libro Diario Contable Digital</h2>
+                        <button class="btn-crear" style="background:transparent; border:1px solid #2ecc71; color:#2ecc71;" onclick="descargarReporteMensual()">📥 Descargar Balance Mensual (CSV)</button>
+                    </div>
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>#</th>
+                                <th>Concepto Detallado</th>
+                                <th>Tipo</th>
+                                <th>Monto</th>
+                                <th>Fecha Registro</th>
+                            </tr>
+                        </thead>
+                        <tbody id="tablaFinanzas"></tbody>
+                    </table>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <div class="modal-info" id="modalInformacion">
+        <div class="modal-contenido">
+            <span class="modal-cerrar" onclick="cerrarModal()">&times;</span>
+            <h3 class="modal-titulo" id="modTitulo">Ficha del Personal</h3>
+            <div id="modCuerpo"></div>
+        </div>
+    </div>
+
+    <script>
+        const API_BASE_URL = "http://localhost:8080/api";
+        let usuariosGlobales = [];
+        let filtroStaffActual = 'modelos';
+
+        window.addEventListener('DOMContentLoaded', () => {
+            inicializarSistema();
+        });
+
+        async function inicializarSistema() {
+            console.log("Iniciando conexión con el servidor central de Spring Boot...");
+            await Promise.all([
+                cargarMetricas(),
+                cargarUsuariosYStaff(),
+                cargarEventos(),
+                cargarDepartamentos(),
+                cargarFinanzas()
+            ]);
+        }
+
+        function cambiarSeccion(idSeccion) {
+            document.querySelectorAll('.seccion-contenido').forEach(sec => sec.classList.remove('activa'));
+            const seccionDestino = document.getElementById(idSeccion);
+            if (seccionDestino) seccionDestino.classList.add('activa');
+            
+            document.querySelectorAll('.menu-links li a').forEach(el => el.classList.remove('activo'));
+            const botonActivo = document.getElementById('btn-' + idSeccion);
+            if (botonActivo) botonActivo.classList.add('activo');
+
+            const titulos = {
+                'panel-general': 'Panel de Control Central',
+                'gestion-staff': 'Gestión de Staff Organizacional',
+                'control-eventos': 'Planificación y Control de Eventos',
+                'departamentos': 'Estructura Operativa y Sucursales',
+                'reportes-financieros': 'Contabilidad de Caja General'
+            };
+            document.getElementById('titulo-seccion-actual').innerText = titulos[idSeccion] || 'Panel Corporativo';
+        }
+
+        // ==========================================
+        // 📊 CONTROLADOR DE MÉTRICAS
+        // ==========================================
+        async function cargarMetricas() {
+            try {
+                const res = await fetch(`${API_BASE_URL}/metricas`);
+                if (res.ok) {
+                    const data = await res.json();
+                    if (document.getElementById('m-modelos')) document.getElementById('m-modelos').innerText = data.modelosActivas ?? 0;
+                    if (document.getElementById('m-eventos')) document.getElementById('m-eventos').innerText = data.eventosMes ?? 0;
+                    if (document.getElementById('m-aspirantes')) document.getElementById('m-aspirantes').innerText = data.aspirantesEvaluar ?? 0;
+                    if (document.getElementById('m-caja')) {
+                        document.getElementById('m-caja').innerText = "Bs. " + (data.balanceCaja ?? 0).toLocaleString();
+                    }
+                }
+            } catch (e) { 
+                console.error("Error en módulo de Métricas:", e); 
+            }
+        }
+
+        // ==========================================
+        // 👥 CONTROLADOR DE STAFF Y ASPIRANTES
+        // ==========================================
+        async function cargarUsuariosYStaff() {
+            try {
+                const res = await fetch(`${API_BASE_URL}/usuarios`);
+                const tbodyAspirantes = document.getElementById('tablaAspirantes');
+                
+                if (!res.ok) {
+                    if (tbodyAspirantes) tbodyAspirantes.innerHTML = `<tr><td colspan="5" style="text-align:center; color:#e74c3c;">Error del servidor (${res.status})</td></tr>`;
+                    return;
+                }
+                
+                usuariosGlobales = await res.json();
+
+                if (tbodyAspirantes) {
+                    tbodyAspirantes.innerHTML = "";
+                    let indiceAspirante = 1;
+                    
+                    usuariosGlobales.forEach(user => {
+                        if (user.estado === 'Pendiente' || user.idRol === 3) {
+                            tbodyAspirantes.innerHTML += `
+                                <tr>
+                                    <td>${indiceAspirante++}</td>
+                                    <td><strong>${user.nombreCompleto}</strong></td>
+                                    <td>${user.correoUsuario}</td>
+                                    <td><span class="badge pendiente">Pendiente</span></td>
+                                    <td>
+                                        <button class="btn-accion" style="border-color:#2ecc71; color:#2ecc71;" onclick="aprobarAspirante(${user.id})">✅ Aprobar</button>
+                                        <button class="btn-accion btn-danger" onclick="eliminarUsuario(${user.id})">❌</button>
+                                    </td>
+                                </tr>
+                            `;
+                        }
+                    });
+                    if (indiceAspirante === 1) {
+                        tbodyAspirantes.innerHTML = `<tr><td colspan="5" style="text-align:center; color:gray;">No hay postulantes pendientes.</td></tr>`;
+                    }
+                }
+                renderizarTablaStaff();
+            } catch (error) { 
+                console.error("Fallo de conexión en Usuarios:", error);
+            }
+        }
+
+        function cambiarSubFiltro(tipo) {
+            filtroStaffActual = tipo;
+            document.querySelectorAll('.btn-sub').forEach(b => b.classList.remove('activo'));
+            const btnActual = document.getElementById(`sub-btn-${tipo}`);
+            if (btnActual) btnActual.classList.add('activo');
+            
+            const selectRol = document.getElementById('stRol');
+            if (selectRol) {
+                if (tipo === 'modelos') selectRol.value = "2";
+                if (tipo === 'coaches') selectRol.value = "4";
+                if (tipo === 'codirectores') selectRol.value = "5";
+                if (tipo === 'directores') selectRol.value = "1";
+            }
+            renderizarTablaStaff();
+        }
+
+        function renderizarTablaStaff() {
+            const tbody = document.getElementById('tablaCuerpoStaff');
+            if (!tbody) return;
+            tbody.innerHTML = "";
+            let con = 1;
+
+            usuariosGlobales.forEach(u => {
+                let cumpleFiltro = false;
+                if (filtroStaffActual === 'modelos' && u.idRol === 2 && u.estado === 'Activo') cumpleFiltro = true;
+                if (filtroStaffActual === 'coaches' && u.idRol === 4) cumpleFiltro = true; 
+                if (filtroStaffActual === 'codirectores' && u.idRol === 5) cumpleFiltro = true;
+                if (filtroStaffActual === 'directores' && u.idRol === 1) cumpleFiltro = true;
+
+                if (cumpleFiltro) {
+                    tbody.innerHTML += `
+                        <tr>
+                            <td>${con++}</td>
+                            <td><strong>${u.nombreCompleto}</strong></td>
+                            <td>${u.correoUsuario}</td>
+                            <td><span class="badge activo">Habilitado</span></td>
+                            <td>
+                                <button class="btn-accion" onclick="abrirFichaInformacion(${u.id})">🔍 Ficha</button>
+                                <button class="btn-accion btn-danger" onclick="eliminarUsuario(${u.id})">❌</button>
+                            </td>
+                        </tr>
+                    `;
+                }
+            });
+
+            if (con === 1) {
+                tbody.innerHTML = `<tr><td colspan="5" style="text-align:center; color:gray;">Sin registros en este rol.</td></tr>`;
+            }
+        }
+
+        async function guardarMiembroStaff() {
+            const nombre = document.getElementById('stNombre').value;
+            const correo = document.getElementById('stCorreo').value;
+            const password = document.getElementById('stPassword').value;
+            const telefono = document.getElementById('stTelefono').value;
+            const rol = parseInt(document.getElementById('stRol').value);
+
+            if (!nombre || !correo || !password) { alert("Completa los campos requeridos."); return; }
+
+            const payload = { nombreCompleto: nombre, correoUsuario: correo, contrasenia: password, telefono: telefono, estado: "Activo", idRol: rol };
+
+            try {
+                const res = await fetch(`${API_BASE_URL}/usuarios`, {
+                    method: 'POST',
+                    headers: {'Content-Type': 'application/json'},
+                    body: JSON.stringify(payload)
+                });
+                if (res.ok) {
+                    alert("Miembro registrado con éxito.");
+                    document.getElementById('formStaff').reset();
+                    await cargarUsuariosYStaff();
+                    await cargarMetricas();
+                }
+            } catch (e) { console.error(e); }
+        }
+
+        async function aprobarAspirante(id) {
+            try {
+                const res = await fetch(`${API_BASE_URL}/usuarios/aprobar/${id}`, { method: 'PUT' });
+                if (res.ok) {
+                    alert("Aspirante aprobado formalmente.");
+                    await cargarUsuariosYStaff();
+                    await cargarMetricas();
+                }
+            } catch (e) { console.error(e); }
+        }
+
+        async function eliminarUsuario(id) {
+            if (!confirm("¿Dar de baja este registro?")) return;
+            try {
+                const res = await fetch(`${API_BASE_URL}/usuarios/${id}`, { method: 'DELETE' });
+                if (res.ok) {
+                    await cargarUsuariosYStaff();
+                    await cargarMetricas();
+                }
+            } catch (e) { console.error(e); }
+        }
+
+        function abrirFichaInformacion(id) {
+            const u = usuariosGlobales.find(user => user.id === id);
+            if (!u) return;
+            
+            document.getElementById('modTitulo').innerText = `Ficha: ${u.nombreCompleto}`;
+            document.getElementById('modCuerpo').innerHTML = `
+                <div class="dato-linea"><span>Correo:</span> <span>${u.correoUsuario}</span></div>
+                <div class="dato-linea"><span>Teléfono:</span> <span>${u.telefono ?? 'No asignado'}</span></div>
+                <div class="dato-linea"><span>Estatus:</span> <span>${u.estado}</span></div>
+            `;
+            document.getElementById('modalInformacion').style.display = 'flex';
+        }
+
+        function cerrarModal() { document.getElementById('modalInformacion').style.display = 'none'; }
+
+        // ==========================================
+        // 📅 CONTROLADOR DE EVENTOS
+        // ==========================================
+        async function cargarEventos() {
+            try {
+                const res = await fetch(`${API_BASE_URL}/eventos`);
+                const tbody = document.getElementById('tablaEventos');
+                if (res.ok && tbody) {
+                    const data = await res.json();
+                    tbody.innerHTML = "";
+                    data.forEach((ev, idx) => {
+                        tbody.innerHTML += `
+                            <tr>
+                                <td>${idx + 1}</td>
+                                <td><strong>${ev.cliente}</strong></td>
+                                <td>${ev.lugar}</td>
+                                <td>${ev.modelosRequeridas ?? 'N/A'}</td>
+                                <td>Bs. ${ev.presupuesto?.toLocaleString() ?? 0}</td>
+                                <td><span class="badge activo">Confirmado</span></td>
+                                <td><button class="btn-accion btn-danger" onclick="cancelarEvento(${ev.id})">❌</button></td>
+                            </tr>
+                        `;
+                    });
+                }
+            } catch (e) { console.error(e); }
+        }
+
+        async function guardarNuevoEvento() {
+            const cliente = document.getElementById('evCliente').value;
+            const lugar = document.getElementById('evLugar').value;
+            const modelos = document.getElementById('evModelos').value;
+            const presupuesto = parseFloat(document.getElementById('evPresupuesto').value || 0);
+
+            if(!cliente || !lugar) { alert("Completa los datos del evento."); return; }
+
+            const payload = { cliente, lugar, modelosRequeridas: modelos, presupuesto, estado: "Confirmado" };
+            try {
+                const res = await fetch(`${API_BASE_URL}/eventos`, {
+                    method: 'POST',
+                    headers: {'Content-Type': 'application/json'},
+                    body: JSON.stringify(payload)
+                });
+                if(res.ok) {
+                    document.getElementById('formEventos').reset();
+                    await cargarEventos();
+                    await cargarMetricas();
+                }
+            } catch (e) { console.error(e); }
+        }
+
+        // ==========================================
+        // 🏢 CONTROLADOR DE DEPARTAMENTOS
+        // ==========================================
+        async function cargarDepartamentos() {
+            try {
+                const res = await fetch(`${API_BASE_URL}/departamentos`);
+                const tbody = document.getElementById('tablaDeptos');
+                if (res.ok && tbody) {
+                    const data = await res.json();
+                    tbody.innerHTML = "";
+                    data.forEach((dp, idx) => {
+                        tbody.innerHTML += `
+                            <tr>
+                                <td>${idx + 1}</td>
+                                <td><strong>${dp.nombre}</strong></td>
+                                <td>${dp.encargado || 'No asignado'}</td>
+                                <td>${dp.sede || 'Sede Central'}</td>
+                                <td><span class="badge activo">Operativo</span></td>
+                                <td><button class="btn-accion btn-danger" onclick="eliminarDepto(${dp.id})">❌</button></td>
+                            </tr>
+                        `;
+                    });
+                }
+            } catch (e) { console.error(e); }
+        }
+
+        async function guardarNuevoDepartamento() {
+            const nombre = document.getElementById('dpNombre').value;
+            const encargado = document.getElementById('dpEncargado').value;
+            const sede = document.getElementById('dpSede').value;
+
+            if(!nombre) { alert("El nombre de la unidad es requerido."); return; }
+            const payload = { nombre, encargado, sede };
+
+            try {
+                const res = await fetch(`${API_BASE_URL}/departamentos`, {
+                    method: 'POST',
+                    headers: {'Content-Type': 'application/json'},
+                    body: JSON.stringify(payload)
+                });
+                if(res.ok) {
+                    document.getElementById('formDeptos').reset();
+                    await cargarDepartamentos();
+                }
+            } catch (e) { console.error(e); }
+        }
+
+        // ==========================================
+        // 📊 CONTROLADOR DE FINANZAS
+        // ==========================================
+        async function cargarFinanzas() {
+            try {
+                const res = await fetch(`${API_BASE_URL}/finanzas`);
+                const tbody = document.getElementById('tablaFinanzas');
+                if (res.ok && tbody) {
+                    const data = await res.json();
+                    tbody.innerHTML = "";
+                    data.forEach((fn, idx) => {
+                        const esIngreso = fn.tipo === 'Ingreso';
+                        const colorMonto = esIngreso ? '#2ecc71' : '#e74c3c';
+                        tbody.innerHTML += `
+                            <tr>
+                                <td>${idx + 1}</td>
+                                <td>${fn.concepto}</td>
+                                <td><span class="badge" style="background-color:${esIngreso?'rgba(46,204,113,0.1)':'rgba(231,76,60,0.1)'}; color:${colorMonto}; border:1px solid ${colorMonto};">${fn.tipo}</span></td>
+                                <td style="color:${colorMonto}; font-weight:600;">Bs. ${fn.monto.toLocaleString()}</td>
+                                <td>${fn.fechaRegistro ?? 'Reciente'}</td>
+                            </tr>
+                        `;
+                    });
+                }
+            } catch (e) { console.error(e); }
+        }
+
+        async function guardarNuevaTransaccion() {
+            const concepto = document.getElementById('fnConcepto').value;
+            const monto = parseFloat(document.getElementById('fnMonto').value);
+            const tipo = document.getElementById('fnTipo').value;
+
+            if(!concepto || !monto) { alert("Completa los campos financieros."); return; }
+            const payload = { concepto, monto, tipo };
+
+            try {
+                const res = await fetch(`${API_BASE_URL}/finanzas`, {
+                    method: 'POST',
+                    headers: {'Content-Type': 'application/json'},
+                    body: JSON.stringify(payload)
+                });
+                if(res.ok) {
+                    document.getElementById('formFinanzas').reset();
+                    await cargarFinanzas();
+                    await cargarMetricas();
+                }
+            } catch (e) { console.error(e); }
+        }
+
+        function descargarReporteMensual() {
+            window.open(`${API_BASE_URL}/finanzas/reporte/csv`, '_blank');
+        }
+
+        function cerrarSesion() {
+            console.log("Cerrando sesión de administración...");
+            return true;
+        }
+    </script>
+</body>
+</html>
